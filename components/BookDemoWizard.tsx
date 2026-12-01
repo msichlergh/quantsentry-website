@@ -120,7 +120,7 @@ export const BD_STEPS: { id: StepId; label: string; title: string }[] = [
   { id: "schedule", label: "Schedule", title: "Pick a time" },
 ];
 
-// The site-wide promise: a twenty minute call, everywhere it is mentioned.
+// Default for the legacy GHL calendar. The CRM calendar supplies its own duration.
 const BD_CALL_MINUTES = 20;
 
 // For useSyncExternalStore reads of values that never change after load.
@@ -671,6 +671,34 @@ export const EMPTY_FORM: LeadForm = {
   company_confirm: "",
 };
 
+export function useDemoStepTracking(
+  enabled: boolean, step: (typeof BD_STEPS)[number], stepIndex: number, stepCount: number, selectedIntent: string,
+) {
+  const started = useRef(false);
+  const completedSteps = useRef(new Set<StepId>());
+  const trackStart = () => {
+    if (!enabled || started.current) return;
+    started.current = true;
+    trackBookDemo("demo_form_start", { step_id: step.id, step_number: stepIndex + 1 });
+  };
+  const trackCompletedStep = ({
+    current = step,
+    index = stepIndex,
+    intent = selectedIntent,
+  }: { current?: (typeof BD_STEPS)[number]; index?: number; intent?: string } = {}) => {
+    if (!enabled || completedSteps.current.has(current.id)) return;
+    completedSteps.current.add(current.id);
+    trackBookDemo("demo_form_step", {
+      intent,
+      step_id: current.id,
+      step_number: index + 1,
+      step_count: stepCount,
+    });
+  };
+
+  return { trackStart, trackCompletedStep };
+}
+
 export function BookDemoWizard({ onDone }: { onDone: (res: BookDemoResult) => void }) {
   const [form, setForm] = useState<LeadForm>(EMPTY_FORM);
   const [i, setI] = useState(0);
@@ -683,8 +711,6 @@ export function BookDemoWizard({ onDone }: { onDone: (res: BookDemoResult) => vo
   useEffect(() => {
     if (!renderedAt.current) renderedAt.current = Date.now();
   }, []);
-  const started = useRef(false);
-  const completedSteps = useRef(new Set<StepId>());
   // Null whenever the widget is off or the visitor is not on the last step.
   const turnstile = useRef<TurnstileHandle>(null);
 
@@ -692,25 +718,7 @@ export function BookDemoWizard({ onDone }: { onDone: (res: BookDemoResult) => vo
   const step = steps[i];
   const last = i === steps.length - 1;
 
-  const trackStart = () => {
-    if (started.current) return;
-    started.current = true;
-    trackBookDemo("demo_form_start", { step_id: step.id, step_number: i + 1 });
-  };
-  const trackCompletedStep = ({
-    current = step,
-    index = i,
-    intent = form.intent,
-  }: { current?: (typeof BD_STEPS)[number]; index?: number; intent?: string } = {}) => {
-    if (completedSteps.current.has(current.id)) return;
-    completedSteps.current.add(current.id);
-    trackBookDemo("demo_form_step", {
-      intent,
-      step_id: current.id,
-      step_number: index + 1,
-      step_count: steps.length,
-    });
-  };
+  const { trackStart, trackCompletedStep } = useDemoStepTracking(true, step, i, steps.length, form.intent);
 
   // Slot + zone live here rather than in the picker: the wizard submits
   // them, and the confirmation needs the day it resolved to.
@@ -1195,7 +1203,7 @@ function googleCalendarUrl(startIso: string, minutes = BD_CALL_MINUTES): string 
     text: "QuantSentry demo call",
     dates: `${stamp(start)}/${stamp(start + minutes * 60_000)}`,
     details:
-      "A twenty minute demo with the QuantSentry team. " +
+      `A ${minutes}-minute demo with the QuantSentry team. ` +
       "The calendar invite with the video link is on its way.",
   });
   return `https://calendar.google.com/calendar/render?${params}`;
@@ -1204,9 +1212,11 @@ function googleCalendarUrl(startIso: string, minutes = BD_CALL_MINUTES): string 
 export function BookDemoConfirm({
   picked,
   onReset,
+  durationMinutes = BD_CALL_MINUTES,
 }: {
   picked: BookDemoResult | null;
   onReset: () => void;
+  durationMinutes?: number;
 }) {
   const { startIso, booked, timezone } = picked || { startIso: null, booked: false, timezone: "" };
   // The zone the visitor chose in the picker, not the browser's. Both the
@@ -1221,7 +1231,7 @@ export function BookDemoConfirm({
       return new Intl.DateTimeFormat("en-GB", opts).format(new Date(startIso));
     }
   };
-  const calendarHref = startIso ? googleCalendarUrl(startIso) : null;
+  const calendarHref = startIso ? googleCalendarUrl(startIso, durationMinutes) : null;
   // Only claim a slot was held when one actually was. Without `booked` the
   // route delivered a plain enquiry, and this screen must say so.
   const hasSlot = Boolean(startIso && booked);
@@ -1256,7 +1266,7 @@ export function BookDemoConfirm({
         </li>
         <li>
           <span className="bd-confirm-bullet" />
-          {hasSlot ? "A video link in the invite, nothing to install" : "Twenty minutes, at a time that suits you"}
+          {hasSlot ? "A video link in the invite, nothing to install" : `${durationMinutes} minutes, at a time that suits you`}
         </li>
       </ul>
 
@@ -1278,12 +1288,12 @@ export function BookDemoConfirm({
 // ---------- Assurance strip ----------
 // Four statements of fact under the card: everything a visitor needs to know
 // before typing their name.
-export function BookDemoAssurance() {
+export function BookDemoAssurance({ durationMinutes = BD_CALL_MINUTES }: { durationMinutes?: number }) {
   return (
     <ul className="bd-assure">
       <li>
         <Icon name="clock" size={14} />
-        Twenty minutes
+        {durationMinutes} minutes
       </li>
       <li>
         <Icon name="shield" size={14} />

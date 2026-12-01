@@ -1,20 +1,5 @@
-// IBMC test intake. Only /demo2 posts here: the contact form, and the demo
-// wizard with `kind: "wizard"`.
-//
-// Same gate order as app/api/lead/route.ts, kept in its own file so the
-// production lead route is not touched by this test:
-//
-//   1. Content-Type   JSON only, closes the cross-origin form-post hole
-//   2. Origin/Referer same-origin, preview and local only
-//   3. Rate limit/IP
-//   4. JSON parse
-//   5. Bot heuristics honeypot + render timestamp (silent 200)
-//   6. Field validation
-//   7. Rate limit/email
-//   8. Sign and forward to IBMC
-//
-// No fallback: when IBMC refuses, the visitor sees an error and the log says
-// why. This page exists to find out whether the integration works.
+// CRM intake for both the booking wizard and the contact form on /demo and /demo2.
+// Apply the same visitor checks on both pages before forwarding to the CRM.
 //
 // When IBMC accepts with a booking link for its hosted page, the validated url
 // goes back to the browser as `bookingUrl`. When it wants the booking API
@@ -24,6 +9,7 @@
 // booking=<status>/<deliveryMethod>, or booking=- when there is no booking.
 import { randomUUID } from "node:crypto";
 
+import { turnstileEnabled, verifyTurnstile } from "@/lib/turnstile-server";
 import { SITE_URL } from "@/app/_seo/site";
 import { originAllowed } from "@/lib/ibmc-origin";
 import {
@@ -98,6 +84,10 @@ export async function POST(request: Request) {
     return json({ ok: true, delivered: false, dropped: true }, 200, rateLimitHeaders(ipLimit));
   }
 
+  if (turnstileEnabled() && !(await verifyTurnstile(body, request))) {
+    return json({ ok: true, delivered: false, dropped: true }, 200, rateLimitHeaders(ipLimit));
+  }
+
   // --- 6. Validation ------------------------------------------------------
   // Two forms post here: the contact form (no `kind`) and the demo wizard
   // (`kind: "wizard"`). Each is validated on its own rules.
@@ -131,13 +121,14 @@ export async function POST(request: Request) {
   const submissionId = str(body.submissionId, 36).toLowerCase();
   const eventId = UUID_RE.test(submissionId) ? submissionId : randomUUID();
 
+  const source = attribution(body.attribution);
   try {
     // Key order is fixed so a retry of the same answers is byte-identical.
     const result = await submitToIbmc(
       {
         ...fields,
-        pageUrl: pageUrl(request),
-        attribution: attribution(body.attribution),
+        pageUrl: pageUrl(request, source?.landingPage),
+        attribution: source,
       },
       eventId,
     );
@@ -291,19 +282,18 @@ function normaliseWebsite(raw: string): string {
   }
 }
 
-// Origin + path of the page that sent the form. IBMC strips the query anyway;
-// dropping it here keeps tracking parameters out of the stored URL.
-function pageUrl(request: Request): string {
-  const referer = request.headers.get("referer");
-  if (referer) {
-    try {
-      const u = new URL(referer);
-      return `${u.origin}${u.pathname}`;
-    } catch {
-      /* fall through */
-    }
+// Browsers may omit Referer. The forms also capture their own page when mounted.
+// Only a demo route can be recorded, always under the public canonical origin.
+function pageUrl(request: Request, landingPage?: string): string {
+  const requestOrigin = new URL(request.url).origin;
+  for (const candidate of [request.headers.get("referer"), landingPage]) {
+    if (!candidate || !URL.canParse(candidate)) continue;
+    const url = new URL(candidate);
+    if (url.origin !== requestOrigin && url.origin !== SITE_URL) continue;
+    const path = url.pathname.replace(/\/$/, "");
+    if (path === "/demo" || path === "/demo2") return SITE_URL + path;
   }
-  return `${SITE_URL}/demo2`;
+  return SITE_URL + "/demo";
 }
 
 // Only the recognised keys, only short strings. IBMC does not reject a

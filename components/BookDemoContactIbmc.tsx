@@ -1,15 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import type { FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 
-// /demo2 copy of BookDemoContact that posts to the IBMC test route
-// (/api/ibmc-lead) instead of /api/lead. Same markup and classes, so it looks
-// identical. Sending is gated by CONNECTED below. Two deliberate differences:
-//   - no trackLeadSubmit: test submissions must not land in the GA/GTM funnel
-//   - no Turnstile: the test route does not verify it
-// BookDemoContact itself is untouched.
+import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
+import { trackLeadSubmit } from "@/lib/analytics";
+import { turnstileField } from "@/lib/lead-client";
 
 // Sending switch. IBMC workspace intake is on, so the form sends. Set to false
 // to show the form without sending (IBMC drops every submission while intake
@@ -43,7 +39,8 @@ export function readAttribution(): Attribution {
   return out;
 }
 
-export function BookDemoContactIbmc() {
+export function BookDemoContactIbmc({ trackConversions = false }: { trackConversions?: boolean }) {
+  const turnstile = useRef<TurnstileHandle>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -97,6 +94,7 @@ export function BookDemoContactIbmc() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          ...turnstileField(await turnstile.current?.getToken()),
           name,
           email,
           company,
@@ -109,6 +107,7 @@ export function BookDemoContactIbmc() {
       });
       const data = (await res.json().catch(() => null)) as {
         ok?: boolean;
+        delivered?: boolean;
         error?: string;
         errors?: Record<string, string>;
         bookingUrl?: unknown;
@@ -116,9 +115,11 @@ export function BookDemoContactIbmc() {
       if (!res.ok || !data?.ok) {
         setErrors(data?.errors || {});
         setError(data?.error || "Something went wrong. Please try again.");
+        turnstile.current?.reset();
         setBusy(false);
         return;
       }
+      if (trackConversions && data.delivered) trackLeadSubmit({ leadType: "contact", booked: false });
       attempt.current = null;
       // The route already checked host and scheme; this keeps a javascript:
       // url out of location.assign regardless.
@@ -126,6 +127,7 @@ export function BookDemoContactIbmc() {
       setBookingUrl(typeof link === "string" && link.startsWith("https://") ? link : null);
       setSent(true);
     } catch {
+      turnstile.current?.reset();
       setError("Something went wrong. Please try again.");
       setBusy(false);
     }
@@ -256,12 +258,13 @@ export function BookDemoContactIbmc() {
         </div>
       )}
 
+      <Turnstile ref={turnstile} action="contact" />
       <div className="bd-contact-foot">
         {CONNECTED ? (
           <p className="bd-fine">Your details are used to reply and to arrange a call, nothing else.</p>
         ) : (
           <p className="bd-fine">
-            Not connected yet. To reach us, use the form on the <Link href="/demo">demo page</Link>.
+            This form is temporarily unavailable. Please try again later.
           </p>
         )}
         <button type="submit" className="btn solid" disabled={busy || !CONNECTED}>

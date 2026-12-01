@@ -6,11 +6,11 @@ import { Icon } from "@/components/BookDemoWizard";
 import type { Slot, SlotsView } from "@/lib/ibmc-booking";
 import { localTimezone, slotDayKey, slotLabel, tzOffsetLabel } from "@/lib/lead-client";
 
-// /demo2 time picker for IBMC's booking API. Shown after the wizard is
+// Time picker for IBMC's booking API. Shown after the wizard is
 // accepted with `booking.mode: "api"`. Talks only to /api/ibmc-booking, which
 // holds the booking token server side: this page knows the receipt id, the
 // open slots and nothing else. Same month-and-times layout as the GHL picker
-// on /demo, in the browser's own time zone.
+// in the browser's own time zone.
 
 type Phase = "loading" | "ready" | "error" | "confirming";
 
@@ -37,13 +37,15 @@ const isoOf = (s: Slot) => new Date(s.startTime * 1000).toISOString();
 
 export function BookDemoScheduleIbmc({
   receiptId,
+  onPick,
   onBooked,
   onExpired,
   onSkip,
   onConfirming,
 }: {
   receiptId: string;
-  onBooked: (startIso: string, timezone: string) => void;
+  onPick?: (startIso: string, timezone: string) => void;
+  onBooked: (startIso: string, timezone: string, minutes: number) => void;
   /**
    * IBMC holds a time but has not confirmed it yet (booked false), or the
    * receipt is already booked from elsewhere (booked true). startIso is null
@@ -125,7 +127,7 @@ export function BookDemoScheduleIbmc({
     try {
       const { http, data } = await callBooking({ action: "book", receiptId, slot: picked });
       if (http === 404) return onExpired();
-      if (data.status === "booked") return onBooked(isoOf(picked), zone);
+      if (data.status === "booked") return onBooked(isoOf(picked), zone, (picked.endTime - picked.startTime) / 60);
       if (data.status === "confirming") return await waitForConfirmation(picked);
       // Anything else is not a reservation. Check the slots again
       // before the visitor tries another time.
@@ -156,7 +158,7 @@ export function BookDemoScheduleIbmc({
         const { http, data } = await callBooking({ action: "slots", receiptId });
         if (!alive.current) return;
         if (http === 404) return onExpired();
-        if (data.status === "booked") return onBooked(isoOf(slot), zone);
+        if (data.status === "booked") return onBooked(isoOf(slot), zone, (slot.endTime - slot.startTime) / 60);
         if (data.status === "available") {
           // The hold did not stick: back to the picker with fresh times.
           setPicked(null);
@@ -302,7 +304,10 @@ export function BookDemoScheduleIbmc({
                       key={s.startTime}
                       type="button"
                       className={`bd-cal-time ${picked?.startTime === s.startTime ? "is-sel" : ""}`}
-                      onClick={() => setPicked(s)}
+                      onClick={() => {
+                        setPicked(s);
+                        onPick?.(isoOf(s), zone);
+                      }}
                     >
                       {slotLabel(isoOf(s), zone)}
                     </button>

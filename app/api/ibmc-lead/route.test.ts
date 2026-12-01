@@ -10,7 +10,7 @@ const TOKEN = "tok_abcdefghijklmnopqrstuvwxyz";
 let fetchMock: ReturnType<typeof vi.fn>;
 let ip = 0;
 
-const submit = () =>
+const submit = (extra: Record<string, unknown> = {}, referer?: string) =>
   POST(
     new Request("http://localhost:3000/api/ibmc-lead", {
       method: "POST",
@@ -18,6 +18,7 @@ const submit = () =>
         "Content-Type": "application/json",
         Origin: "http://localhost:3000",
         Host: "localhost:3000",
+        ...(referer && { Referer: referer }),
         "x-forwarded-for": `10.1.0.${++ip}`,
       },
       body: JSON.stringify({
@@ -30,6 +31,7 @@ const submit = () =>
         phone: "+447700900123",
         company_confirm: "",
         ts: Date.now() - 10_000,
+        ...extra,
       }),
     }),
   );
@@ -116,5 +118,38 @@ describe("POST /api/ibmc-lead booking hand-off", () => {
     const res = await submit();
     expect(await res.json()).toEqual({ ok: true, delivered: true });
     expect(res.headers.get("set-cookie")).toBeNull();
+  });
+});
+
+describe("promoted demo intake", () => {
+  it.each([
+    [undefined, undefined, "/demo"],
+    ["http://localhost:3000/demo?utm_source=launch", undefined, "/demo"],
+    [undefined, "https://quantsentry.com/demo2?utm_source=test", "/demo2"],
+    ["http://localhost:3000/demo2", "https://quantsentry.com/demo", "/demo2"],
+    [undefined, "https://other.example/demo2", "/demo"],
+  ])("records the canonical page for Referer %s and visitor page %s", async (referer, landingPage, path) => {
+    fetchMock.mockResolvedValue(receipt());
+    const response = await submit({ attribution: { landingPage } }, referer);
+    expect(response.status).toBe(200);
+    const payload = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(payload.pageUrl).toBe(`https://quantsentry.com${path}`);
+  });
+
+  it("requires a valid challenge on both demo routes when Turnstile is enabled", async () => {
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "test-cloudflare-secret");
+    vi.stubEnv("TURNSTILE_SITE_KEY", "test-site-key");
+    for (const page of ["/demo", "/demo2"]) {
+      const response = await submit({}, "http://localhost:3000" + page);
+      expect(await response.json()).toMatchObject({ delivered: false, dropped: true });
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+    fetchMock.mockResolvedValueOnce(Response.json({ success: true })).mockResolvedValueOnce(receipt());
+    const response = await submit({ "cf-turnstile-response": "test-challenge" });
+    expect(await response.json()).toMatchObject({ delivered: true });
+    expect(fetchMock.mock.calls.map(([url]) => String(url))).toEqual([
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify", FORM_URL,
+    ]);
+    expect(fetchMock.mock.calls[1][1].body).not.toContain("test-challenge");
   });
 });

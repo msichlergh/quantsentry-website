@@ -25,6 +25,7 @@
 //   8. Rate limit/email  after parsing, because the address is the key
 //   9. CRM write
 import { SITE_URL } from "@/app/_seo/site";
+import { turnstileEnabled, verifyTurnstile } from "@/lib/turnstile-server";
 import { crm } from "@/lib/crm";
 import { PartialBookingError } from "@/lib/crm/ghl";
 import { fingerprint, looksAutomated, parseLead, redactLead, type Lead } from "@/lib/lead";
@@ -55,9 +56,6 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 25;
 
 const FALLBACK_TIMEOUT_MS = 4_000;
-const TURNSTILE_TIMEOUT_MS = 3_000;
-const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
-
 type Booking = { startIso: string; timezone: string };
 
 export async function POST(request: Request) {
@@ -265,67 +263,6 @@ function safeOriginLabel(request: Request): string {
     return new URL(candidate).host;
   } catch {
     return "unparseable";
-  }
-}
-
-// --- Turnstile ------------------------------------------------------------
-//
-// Cloudflare Turnstile, entirely OFF unless both keys are set — and they are
-// not set today. With them unset every branch here is skipped and the route
-// behaves exactly as it did before.
-//
-// !! Read before setting these in an environment !!
-// Turning this on is a TWO-SIDED change. The server half is here; the widget
-// that produces the token is not, because rendering it is a change to the form
-// components and that is the Frontend Engineer's file. Set the keys without the
-// widget shipped and every submission arrives with no token and is silently
-// dropped — the exact black hole this codebase is otherwise careful to avoid.
-// Ship the widget first, then set the keys.
-function turnstileEnabled(): boolean {
-  return Boolean(process.env.TURNSTILE_SECRET_KEY && process.env.TURNSTILE_SITE_KEY);
-}
-
-async function verifyTurnstile(body: Record<string, unknown>, request: Request): Promise<boolean> {
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true;
-
-  // Cloudflare's widget names the field `cf-turnstile-response`; accept the
-  // camelCase spelling too so a JSON client is not forced into a hyphenated key.
-  const raw = body["cf-turnstile-response"] ?? body.turnstileToken;
-  const token = typeof raw === "string" ? raw.trim() : "";
-  // Tokens are short. A long one is someone probing the verify endpoint through us.
-  if (!token || token.length > 2048) return false;
-
-  try {
-    const form = new URLSearchParams({ secret, response: token });
-    // Binds the token to the address that solved the challenge. Optional in
-    // Cloudflare's API and skipped when we cannot identify the caller.
-    const ip = request.headers.get("x-vercel-forwarded-for") || request.headers.get("x-real-ip");
-    if (ip) form.set("remoteip", ip);
-
-    const res = await fetch(TURNSTILE_VERIFY_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: form,
-      signal: AbortSignal.timeout(TURNSTILE_TIMEOUT_MS),
-    });
-    if (!res.ok) {
-      // Cloudflare is down, not the visitor's fault. Fail OPEN: losing a real
-      // lead costs more than admitting the bots that the honeypot, the
-      // timestamp check and the rate limiter still have to get past.
-      console.error("[lead] turnstile verify unavailable:", res.status);
-      return true;
-    }
-    const data = (await res.json()) as { success?: boolean; "error-codes"?: string[] };
-    if (!data?.success) {
-      // Error codes only. Never the token — it is a bearer credential.
-      console.log("[lead] turnstile rejected:", (data?.["error-codes"] || []).join(",") || "unknown");
-      return false;
-    }
-    return true;
-  } catch (err) {
-    console.error("[lead] turnstile verify failed:", err instanceof Error ? err.message : err);
-    return true; // fail open, see above
   }
 }
 

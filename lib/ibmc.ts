@@ -4,7 +4,7 @@ import { createHmac } from "node:crypto";
 
 import { SITE_URL } from "@/app/_seo/site";
 
-// IBMC CRM form ingestion. Test integration behind /demo2 only.
+// IBMC CRM form ingestion. Used by both demo routes.
 //
 // Each IBMC form is a signed endpoint. The browser posts to /api/ibmc-lead and
 // this module signs and forwards, so the signing secret never leaves the

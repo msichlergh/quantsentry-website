@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { BookDemoBooking } from "@/components/BookDemoWizard";
-import { BookDemoContact } from "@/components/BookDemoContact";
+import { BookDemoBookingIbmc } from "@/components/BookDemoWizardIbmc";
+import { BookDemoContactIbmc } from "@/components/BookDemoContactIbmc";
 import { pages } from "@/lib/pages";
 
 import { JsonLd, breadcrumbNode } from "../_seo/jsonld";
@@ -39,7 +39,7 @@ export default function DemoPage() {
             See QuantSentry <span className="c">on your own data.</span>
           </h1>
           <p className="lede">
-            A twenty minute call. We walk you through the platform, connect read only access,
+            A 30-minute call. We walk you through the platform, connect read only access,
             and you get your first findings within a week.
           </p>
         </div>
@@ -47,7 +47,7 @@ export default function DemoPage() {
 
       {/* Booking wizard + assurance strip. */}
       <section className="bd-focus">
-        <BookDemoBooking />
+        <BookDemoBookingIbmc trackConversions />
       </section>
 
       {/* How you turn it on — carried over from the previous demo page. */}
@@ -115,7 +115,7 @@ export default function DemoPage() {
             <div className="panel bd-panel">
               <div style={{ padding: "22px 24px" }}>
                 <h3 style={{ marginBottom: 16, fontWeight: 600 }}>Send us a message</h3>
-                <BookDemoContact />
+                <BookDemoContactIbmc trackConversions />
               </div>
             </div>
           </div>

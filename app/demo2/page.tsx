@@ -8,9 +8,7 @@ import { buildMetadata } from "../_seo/metadata";
 
 import "../demo/book-demo.css";
 
-// IBMC integration test: a copy of /demo whose demo wizard and contact form
-// post to IBMC through /api/ibmc-lead. Not in lib/pages.ts, so not in the sitemap, and
-// noindex so it never competes with /demo.
+// Staging page for the same CRM forms as /demo. Exclude it from search and the live conversion funnel.
 export const metadata: Metadata = buildMetadata({
   title: pages.demo.title,
   description: pages.demo.description,
@@ -32,14 +30,13 @@ export default function Demo2Page() {
             See QuantSentry <span className="c">on your own data.</span>
           </h1>
           <p className="lede">
-            A twenty minute call. We walk you through the platform, connect read only access,
+            A 30-minute call. We walk you through the platform, connect read only access,
             and you get your first findings within a week.
           </p>
         </div>
       </section>
 
-      {/* Demo wizard, posting to IBMC. Four steps, then "Choose a time" on IBMC's
-          booking page when IBMC returns one. /demo keeps the GHL wizard. */}
+      {/* CRM demo wizard and scheduling. */}
       <section className="bd-focus">
         <BookDemoBookingIbmc />
       </section>

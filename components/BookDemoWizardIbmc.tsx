@@ -3,6 +3,8 @@
 import type { ChangeEvent, FormEvent, KeyboardEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
+import { trackBookDemo, trackLeadSubmit } from "@/lib/analytics";
 import { readAttribution, type Attribution } from "@/components/BookDemoContactIbmc";
 import { BookDemoScheduleIbmc } from "@/components/BookDemoScheduleIbmc";
 import {
@@ -19,27 +21,20 @@ import {
   EMPTY_FORM,
   Icon,
   bdStepErrors,
+  useDemoStepTracking,
   type StepId,
 } from "@/components/BookDemoWizard";
 import { DIAL_CODES } from "@/lib/dial-codes";
-import { detectCountry, slotLabel, tzOffsetLabel, type LeadForm } from "@/lib/lead-client";
+import { detectCountry, slotLabel, turnstileField, tzOffsetLabel, type LeadForm } from "@/lib/lead-client";
 
-// /demo2 copy of the demo wizard that posts to the IBMC test route
-// (/api/ibmc-lead, `kind: "wizard"`) instead of /api/lead. Same markup and
-// classes as BookDemoWizard, which stays untouched for /demo. Differences:
-//   - four steps, sent from "Prepare". Then, by what IBMC's receipt says:
-//     API delivery -> our own time picker (BookDemoScheduleIbmc); hosted ->
-//     "Choose a time" opens IBMC's page; no booking -> the usual confirmation
-//   - each answer goes to its own IBMC form field, not a single message
-//   - no analytics and no Turnstile, as in BookDemoContactIbmc
-
+// The CRM accepts the lead before offering API scheduling or a hosted calendar.
+const CRM_DEMO_MINUTES = 30;
 const STEPS = BD_STEPS.filter((s) => s.id !== "schedule");
 const NO_SLOT = { startIso: null, requireSlot: false };
 
 // The wizard's own rules plus one the route needs: IBMC stores the phone as
 // one international number, so a dial code is required and the whole number
-// must fit in 15 digits (E.164). /demo sends the national part alone and
-// does not need this.
+// must fit in 15 digits (E.164).
 function stepErrors(id: StepId, form: LeadForm): Record<string, string> {
   const e = bdStepErrors(id, form, NO_SLOT);
   if (id === "contact" && !e.phone) {
@@ -63,7 +58,11 @@ const STEP_OF: Record<string, StepId> = {
 // What the lead route answered, as far as the page needs to know.
 type Accepted = { kind: "api"; receiptId: string } | { kind: "hosted"; url: string } | { kind: "plain" };
 
-function BookDemoWizardIbmc({ onDone }: { onDone: (accepted: Accepted) => void }) {
+function BookDemoWizardIbmc({ onDone, trackConversions }: {
+  onDone: (accepted: Accepted, intent: string) => void;
+  trackConversions: boolean;
+}) {
+  const turnstile = useRef<TurnstileHandle>(null);
   const [form, setForm] = useState<LeadForm>(EMPTY_FORM);
   const [i, setI] = useState(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -83,6 +82,7 @@ function BookDemoWizardIbmc({ onDone }: { onDone: (accepted: Accepted) => void }
 
   const step = STEPS[i];
   const last = i === STEPS.length - 1;
+  const { trackStart, trackCompletedStep } = useDemoStepTracking(trackConversions, step, i, STEPS.length, form.intent);
 
   const dropErr = (k: string) =>
     setErrors((e) => {
@@ -117,6 +117,7 @@ function BookDemoWizardIbmc({ onDone }: { onDone: (accepted: Accepted) => void }
     const e = stepErrors(step.id, form);
     setErrors(e);
     if (Object.keys(e).length) return;
+    trackCompletedStep();
     setI((n) => Math.min(n + 1, STEPS.length - 1));
   };
 
@@ -135,6 +136,7 @@ function BookDemoWizardIbmc({ onDone }: { onDone: (accepted: Accepted) => void }
       return;
     }
 
+    trackCompletedStep();
     setBusy(true);
     setError(null);
     const answers = {
@@ -158,6 +160,7 @@ function BookDemoWizardIbmc({ onDone }: { onDone: (accepted: Accepted) => void }
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           kind: "wizard",
+          ...turnstileField(await turnstile.current?.getToken()),
           ...answers,
           company_confirm: form.company_confirm || "",
           ts: renderedAt.current,
@@ -167,12 +170,16 @@ function BookDemoWizardIbmc({ onDone }: { onDone: (accepted: Accepted) => void }
       });
       const data = (await res.json().catch(() => null)) as {
         ok?: boolean;
+        delivered?: boolean;
+        dropped?: boolean;
         error?: string;
         errors?: Record<string, string>;
         bookingUrl?: unknown;
         booking?: { mode?: unknown; receiptId?: unknown };
       } | null;
       if (!res.ok || !data?.ok) {
+        if (trackConversions) trackBookDemo("demo_submit_failed", { intent: form.intent, reason: "rejected" });
+        turnstile.current?.reset();
         const fieldErrors = data?.errors || {};
         setErrors(fieldErrors);
         setError(data?.error || "Something went wrong. Please try again.");
@@ -182,16 +189,23 @@ function BookDemoWizardIbmc({ onDone }: { onDone: (accepted: Accepted) => void }
         setBusy(false);
         return;
       }
+      if (trackConversions) {
+        const conversion = { intent: form.intent, booking_requested: false, delivery_mode: "ibmc" };
+        if (data.delivered) trackLeadSubmit({ leadType: "demo_booking", booked: false, ...conversion });
+        else trackBookDemo("demo_submit_failed", { ...conversion, reason: data.dropped ? "dropped" : "not_delivered" });
+      }
       attempt.current = null;
       // API booking: the token stays server side, the page only gets the
       // receipt id. Hosted booking: the route already checked host and scheme;
       // this keeps a javascript: url out of location.assign regardless.
       const link = data.bookingUrl;
       const receiptId = data.booking?.mode === "api" ? data.booking.receiptId : null;
-      if (typeof receiptId === "string" && receiptId) onDone({ kind: "api", receiptId });
-      else if (typeof link === "string" && link.startsWith("https://")) onDone({ kind: "hosted", url: link });
-      else onDone({ kind: "plain" });
+      if (typeof receiptId === "string" && receiptId) onDone({ kind: "api", receiptId }, form.intent);
+      else if (typeof link === "string" && link.startsWith("https://")) onDone({ kind: "hosted", url: link }, form.intent);
+      else onDone({ kind: "plain" }, form.intent);
     } catch {
+      if (trackConversions) trackBookDemo("demo_submit_failed", { intent: form.intent, reason: "network" });
+      turnstile.current?.reset();
       setError("Something went wrong. Please try again.");
       setBusy(false);
     }
@@ -206,7 +220,7 @@ function BookDemoWizardIbmc({ onDone }: { onDone: (accepted: Accepted) => void }
   };
 
   return (
-    <form className="bd-wiz" onSubmit={submit} onKeyDown={onKeyDown}>
+    <form className="bd-wiz" onSubmit={submit} onKeyDown={onKeyDown} onFocusCapture={trackStart} onPointerDown={trackStart}>
       <div className="bd-wiz-head">
         <div className="bd-wiz-meta">
           <span className="bd-wiz-count">
@@ -249,6 +263,7 @@ function BookDemoWizardIbmc({ onDone }: { onDone: (accepted: Accepted) => void }
                   onClick={() => {
                     setForm((f) => ({ ...f, intent: o.v }));
                     setErrors({});
+                    trackCompletedStep({ intent: o.v });
                     // One tap is the whole step.
                     setTimeout(() => setI(1), 160);
                   }}
@@ -423,6 +438,8 @@ function BookDemoWizardIbmc({ onDone }: { onDone: (accepted: Accepted) => void }
         {last && <p className="bd-fine">Your details are used to prepare the call.</p>}
       </div>
 
+      {last && <Turnstile ref={turnstile} action="book-demo" />}
+
       {error && (
         <div className="bd-form-error" role="alert">
           {error}
@@ -464,7 +481,7 @@ function BookDemoChooseTime({ url, onReset }: { url: string; onReset: () => void
       </div>
       <h3 className="bd-confirm-h">Request received.</h3>
       <p className="bd-confirm-p">
-        Choose a time for your twenty minute call, or wait for our reply within 24 hours.
+        Choose a time for your {CRM_DEMO_MINUTES}-minute call, or wait for our reply within 24 hours.
       </p>
       <div className="bd-confirm-actions">
         <button type="button" className="btn solid" onClick={() => window.location.assign(url)}>
@@ -480,7 +497,7 @@ function BookDemoChooseTime({ url, onReset }: { url: string; onReset: () => void
 
 type Sent =
   | Accepted
-  | { kind: "booked"; startIso: string; timezone: string }
+  | { kind: "booked"; startIso: string; timezone: string; minutes: number }
   | { kind: "confirming"; startIso: string | null; timezone: string; booked: boolean };
 
 // IBMC holds the time but its host calendar has not confirmed it yet, so it
@@ -558,14 +575,28 @@ function BookDemoConfirmingIbmc({
   );
 }
 
-export function BookDemoBookingIbmc() {
+export function BookDemoBookingIbmc({ trackConversions = false }: { trackConversions?: boolean }) {
+  const intent = useRef("");
+  const bookedTracked = useRef(false);
   const [sent, setSent] = useState<Sent | null>(null);
-  const reset = () => setSent(null);
+  const reset = () => {
+    setSent(null);
+    bookedTracked.current = false;
+  };
+  const trackBooking = useCallback((startIso: string | null, timezone: string) => {
+    if (!trackConversions || bookedTracked.current) return;
+    bookedTracked.current = true;
+    trackBookDemo("demo_booked", {
+      intent: intent.current, booking_requested: true, delivery_mode: "ibmc", appointment_timezone: timezone,
+      ...(startIso && { appointment_lead_days: Math.max(0, Math.ceil((Date.parse(startIso) - Date.now()) / 86400_000)) }),
+    });
+  }, [trackConversions]);
   const plain = useCallback(() => setSent({ kind: "plain" }), []);
   const confirming = useCallback(
-    (startIso: string | null, timezone: string, booked: boolean) =>
-      setSent({ kind: "confirming", startIso, timezone, booked }),
-    [],
+    (startIso: string | null, timezone: string, booked: boolean) => {
+      if (booked) trackBooking(startIso, timezone);
+      setSent({ kind: "confirming", startIso, timezone, booked });
+    }, [trackBooking],
   );
 
   return (
@@ -573,11 +604,21 @@ export function BookDemoBookingIbmc() {
       <div className="bd-booking">
         <div className="bd-cal">
           {!sent ? (
-            <BookDemoWizardIbmc onDone={setSent} />
+            <BookDemoWizardIbmc trackConversions={trackConversions} onDone={(accepted, selectedIntent) => {
+              intent.current = selectedIntent;
+              setSent(accepted);
+            }} />
           ) : sent.kind === "api" ? (
             <BookDemoScheduleIbmc
               receiptId={sent.receiptId}
-              onBooked={(startIso, timezone) => setSent({ kind: "booked", startIso, timezone })}
+              onPick={trackConversions ? (startIso, timezone) => trackBookDemo("demo_slot_selected", {
+                intent: intent.current, appointment_timezone: timezone,
+                appointment_lead_days: Math.max(0, Math.ceil((Date.parse(startIso) - Date.now()) / 86400_000)),
+              }) : undefined}
+              onBooked={(startIso, timezone, minutes) => {
+                trackBooking(startIso, timezone);
+                setSent({ kind: "booked", startIso, timezone, minutes });
+              }}
               onExpired={plain}
               onSkip={plain}
               onConfirming={confirming}
@@ -593,6 +634,7 @@ export function BookDemoBookingIbmc() {
             <BookDemoChooseTime url={sent.url} onReset={reset} />
           ) : (
             <BookDemoConfirm
+              durationMinutes={sent.kind === "booked" ? sent.minutes : CRM_DEMO_MINUTES}
               picked={{
                 ok: true,
                 delivered: true,
@@ -605,7 +647,7 @@ export function BookDemoBookingIbmc() {
           )}
         </div>
       </div>
-      {!sent && <BookDemoAssurance />}
+      {!sent && <BookDemoAssurance durationMinutes={CRM_DEMO_MINUTES} />}
     </div>
   );
 }

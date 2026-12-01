@@ -60,7 +60,7 @@ export const localTimezone = (): string => {
 // before Turnstile existed. An empty token is never sent as an empty string:
 // the route treats a blank token and a missing one identically, and a key that
 // is only ever "" is noise in the payload.
-function turnstileField(token?: string): Record<string, string> {
+export function turnstileField(token?: string): Record<string, string> {
   const value = (token || "").trim();
   return value ? { "cf-turnstile-response": value } : {};
 }

@@ -4,7 +4,7 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:
 
 import type { IbmcBooking } from "@/lib/ibmc";
 
-// IBMC form-linked scheduling, server side. Test integration behind /demo2.
+// IBMC form-linked scheduling, server side. Used by both demo routes.
 //
 // When an accepted form receipt carries `booking.deliveryMethod: "api"`, the
 // website shows its own time picker. The booking url's fragment is a secret
