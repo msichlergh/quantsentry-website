@@ -73,8 +73,8 @@ export const pages = {
     "description": "Connect QuantSentry to the trading platforms, payment systems, identity tools, support channels and acquisition sources your team already uses."
   },
   "managed-desk": {
-    "label": "Managed Risk Service",
-    "title": "Managed Risk Service for Prop Firms | QuantSentry",
+    "label": "Risk Desk",
+    "title": "Risk Desk for Prop Firms: A Named Risk Analyst | QuantSentry",
     "description": "Add a named risk analyst who reviews your queue in QuantSentry and sends clear recommendations with supporting evidence."
   },
   "network": {
