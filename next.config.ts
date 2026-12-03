@@ -100,22 +100,22 @@ const nextConfig: NextConfig = {
         destination: "/network",
         permanent: true,
       },
-      // The product changelog and help center live on the Productlane portal.
+      // The product changelog and help center live on QuantCX.
       // Short quantsentry.com paths so links and emails never need the vendor
       // URL. Temporary (307) so the target can move without stale caches.
       {
         source: "/changelog",
-        destination: "https://quantsentry.productlane.com/changelog",
+        destination: "https://help.quantcx.com/quantsentry/changelog",
         permanent: false,
       },
       {
         source: "/docs",
-        destination: "https://quantsentry.productlane.com/docs",
+        destination: "https://help.quantcx.com/quantsentry/docs",
         permanent: false,
       },
       {
         source: "/help",
-        destination: "https://quantsentry.productlane.com/docs",
+        destination: "https://help.quantcx.com/quantsentry/docs",
         permanent: false,
       },
     ];
