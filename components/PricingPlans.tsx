@@ -15,6 +15,7 @@ import {
   euros,
   platformPrice,
 } from "@/lib/pricing";
+import { PRICING_FAQS as FAQS } from "@/lib/pricing-faq";
 
 const stepLabel = (step: number) => (step === STEPS[STEPS.length - 1] ? `${count(step)}+` : `Up to ${count(step)}`);
 
@@ -40,22 +41,6 @@ const BAND_ROWS = [
   ["2,501 – 5,000", "€125", "€0.50"],
   ["5,001 – 10,000", "€100", "€0.40"],
   ["10,001 +", "€75", "€0.30"],
-] as const;
-
-const FAQS = [
-  [
-    "Can I take the network on its own?",
-    "Yes, that is Network. €750 a month at any size. You screen against what other firms have seen and contribute your own signals back.",
-  ],
-  [
-    "What happens when I grow mid-month?",
-    "The next block of 250 is added at the rate for that band. Nothing about your existing accounts reprices.",
-  ],
-  ["Do we have to share customer data?", "No. The network exchanges risk signals, not customer records."],
-  [
-    "More than 20,000 accounts?",
-    "Talk to us. Above that size we quote directly and the per-account rate keeps falling.",
-  ],
 ] as const;
 
 // Listbox in place of a native <select>, so the open list matches the site
