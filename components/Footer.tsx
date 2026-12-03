@@ -11,7 +11,7 @@ const footerGroups = [
       ["Custom Intelligence", "/custom-bi"],
       ["Industry Intelligence", "/industry-intelligence"],
       ["Sentry Risk Network", "/network"],
-      ["Managed Risk Service", "/managed-desk"],
+      ["Risk Desk", "/managed-desk"],
     ],
   },
   {

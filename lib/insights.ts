@@ -297,7 +297,7 @@ export const insightArticles = [
       {
         heading: "Plans and Pricing",
         paragraphs: [
-          "QuantSentry launched in four tiers, from Starter to Enterprise. Pricing has since moved to three plans priced on active accounts: Network, Platform and the Managed Risk Service. Current prices are on the QuantSentry pricing page.",
+          "QuantSentry launched in four tiers, from Starter to Enterprise. Pricing has since moved to three plans priced on active accounts: Network, Platform and the Risk Desk. Current prices are on the QuantSentry pricing page.",
         ],
       },
       {
