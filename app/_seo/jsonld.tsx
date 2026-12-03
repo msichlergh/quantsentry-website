@@ -149,6 +149,23 @@ export function blogPostingNode(article: BlogPostingInput): JsonLdNode {
   };
 }
 
+/**
+ * FAQPage for questions that are visible on the page. Google shows FAQ rich
+ * results only for government and health sites, so this is for AI answers and
+ * other readers of the markup, not for SERP snippets.
+ */
+export function faqPageNode(path: string, faqs: readonly (readonly [string, string])[]): JsonLdNode {
+  return {
+    "@type": "FAQPage",
+    "@id": `${absoluteUrl(path)}#faq`,
+    mainEntity: faqs.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+}
+
 export function softwareApplicationNode(): JsonLdNode {
   return {
     "@type": "SoftwareApplication",
