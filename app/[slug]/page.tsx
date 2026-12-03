@@ -27,6 +27,13 @@ const PARENT_CRUMBS: Partial<Record<PageSlug, readonly Crumb[]>> = {
   "industries-payments": [INDUSTRY_PARENT],
 };
 
+/**
+ * Pages that describe the product itself carry the SoftwareApplication node,
+ * so search engines and AI answers read QuantSentry as software with prices,
+ * not only as an organization. The home page adds the same node itself.
+ */
+const PRODUCT_PAGES: ReadonlySet<PageSlug> = new Set<PageSlug>(["pricing", "platform"]);
+
 function isPageSlug(slug: string): slug is PageSlug {
   return slug in pages && !OWN_ROUTES.has(slug);
 }
@@ -74,7 +81,7 @@ export default async function ContentPage({ params }: PageProps) {
     <>
       <JsonLd
         nodes={
-          slug === "pricing"
+          PRODUCT_PAGES.has(slug)
             ? [breadcrumbNode(crumbs), softwareApplicationNode()]
             : [breadcrumbNode(crumbs)]
         }
