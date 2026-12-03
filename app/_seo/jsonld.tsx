@@ -1,6 +1,6 @@
 import { INCLUDED, NETWORK_PRICE, PLATFORM_BASE } from "@/lib/pricing";
 
-import { SITE_NAME, absoluteUrl } from "./site";
+import { SAME_AS, SITE_NAME, absoluteUrl } from "./site";
 
 /**
  * Structured data for the site.
@@ -13,8 +13,8 @@ import { SITE_NAME, absoluteUrl } from "./site";
  *     pricing page renders, so the schema cannot quote a different price.
  *     Only the entry prices are declared (Network, and Platform with its
  *     included accounts); volume bands above that are on the page, not here.
- *   - No `sameAs` on the Organization — there is no verified QuantSentry
- *     social profile anywhere in this codebase to point at.
+ *   - `sameAs` on the Organization lists only the official profiles in
+ *     `SAME_AS` (`./site`), the same links the footer shows.
  *   - No `SearchAction` on the WebSite — the site has no search endpoint.
  *   - No `dateModified` on articles — `lib/insights.ts` carries only
  *     `publishedAt`.
@@ -42,6 +42,7 @@ export function organizationNode(): JsonLdNode {
       width: 159,
       height: 158,
     },
+    sameAs: [...SAME_AS],
     parentOrganization: {
       "@type": "Organization",
       name: "Quant Technology Group",

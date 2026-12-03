@@ -30,6 +30,15 @@ export const HTML_LANG = "en-GB";
 export const TWITTER_SITE: string | null = null;
 
 /**
+ * QuantSentry's official profiles, used as the Organization `sameAs` and in
+ * the footer. They tie this site to one entity, so search engines and AI
+ * answers stop mixing QuantSentry up with products that have similar names.
+ * Add a profile here only once the account is real and owned by the team.
+ */
+export const LINKEDIN_URL = "https://www.linkedin.com/showcase/quantsentry/";
+export const SAME_AS: readonly string[] = [LINKEDIN_URL];
+
+/**
  * The site-wide social card, declared explicitly.
  *
  * `app/opengraph-image.tsx` injects this automatically — but only into routes
