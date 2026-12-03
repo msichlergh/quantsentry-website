@@ -115,6 +115,10 @@ export const SEO_TITLE_OVERRIDES: Record<string, string> = {
   // "Businesses" -> "Firms" holds the meaning and lands at 58.
   "ai-agents-reduce-support-workload":
     "How AI Agents Can Reduce Support Workload for Trading Firms",
+  // Editorial title is 72 chars and was cut to "...Farmed Payouts…" in the
+  // SERP. This keeps the search terms (cross-account hedging, prop firm) at 57.
+  "cross-account-hedging-prop-firm-payout-fraud":
+    "Cross-Account Hedging: One Trader, 15+ Prop Firm Accounts",
 };
 
 export function seoTitle(slug: string, fallback: string): string {
