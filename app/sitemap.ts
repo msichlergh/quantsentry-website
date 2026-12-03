@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { insightArticles, insightAuthors, type InsightArticle } from "@/lib/insights";
-import { pages, type PageSlug } from "@/lib/pages";
+import { NOT_YET_LIVE, pages, type PageSlug } from "@/lib/pages";
 
 import { absoluteUrl } from "./_seo/site";
 
@@ -28,9 +28,6 @@ const STATIC_WEIGHTS: Partial<Record<PageSlug, Weight>> = {
   proof: { priority: 0.8, changeFrequency: "monthly" },
   compare: { priority: 0.8, changeFrequency: "monthly" },
   "industries-prop-trading": { priority: 0.8, changeFrequency: "monthly" },
-  "industries-brokerages": { priority: 0.7, changeFrequency: "monthly" },
-  "industries-funds": { priority: 0.7, changeFrequency: "monthly" },
-  "industries-payments": { priority: 0.7, changeFrequency: "monthly" },
   industries: { priority: 0.7, changeFrequency: "monthly" },
   company: { priority: 0.6, changeFrequency: "monthly" },
   roadmap: { priority: 0.6, changeFrequency: "monthly" },
@@ -62,6 +59,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = (Object.keys(pages) as PageSlug[])
     // "index" is the home route above; it has no `/index` URL.
     .filter((slug) => slug !== "index")
+    // Products that are not live yet are `noindex`; a sitemap lists only
+    // pages meant for the index.
+    .filter((slug) => !NOT_YET_LIVE.has(slug))
     .toSorted()
     .map((slug) => ({
       url: absoluteUrl(`/${slug}`),
