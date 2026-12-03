@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { SitePage } from "@/components/SitePage";
-import { pages, type PageSlug } from "@/lib/pages";
+import { NOT_YET_LIVE, pages, type PageSlug } from "@/lib/pages";
 
 import { JsonLd, breadcrumbNode, softwareApplicationNode, type Crumb } from "../_seo/jsonld";
 import { buildMetadata } from "../_seo/metadata";
@@ -54,6 +54,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: pages[slug].title,
     description: pages[slug].description,
     path: `/${slug}`,
+    ...(NOT_YET_LIVE.has(slug) ? { robots: { index: false, follow: true } } : {}),
   });
 }
 

@@ -105,3 +105,15 @@ export const pages = {
 } as const;
 
 export type PageSlug = keyof typeof pages;
+
+/**
+ * Industry pages for products that are not live yet. They stay reachable from
+ * the navigation, but carry `noindex` and are left out of the sitemap, so
+ * search engines and AI answers do not describe them as available. Remove a
+ * slug here on the day that product goes live.
+ */
+export const NOT_YET_LIVE: ReadonlySet<PageSlug> = new Set<PageSlug>([
+  "industries-brokerages",
+  "industries-funds",
+  "industries-payments",
+]);
