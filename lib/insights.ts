@@ -311,6 +311,121 @@ export const insightArticles = [
       "QuantSentry replaces manual oversight with automated, network-aware detection, protecting payout integrity and capital as firms grow from their first hundred accounts to tens of thousands.",
   },
   {
+    slug: "prop-firm-risk-glossary",
+    title: "Prop Firm Risk Glossary: Key Terms Explained",
+    summary: "Plain definitions of the risk terms prop firms use: copy trading rings, multi-accounting, cross-account hedging, account sharing, payout holds and more.",
+    category: "Industry Insights",
+    publishedAt: "2026-12-15",
+    publishedLabel: "15 Dec 2026",
+    readTime: "3 min read",
+    authorSlug: "akash-thakrar",
+    sections: [
+      {
+        heading: "What is prop firm risk management?",
+        paragraphs: [
+          "Prop firm risk management is the work of protecting a prop firm's payouts and business from rule breaches and coordinated abuse. It uses rules, detection, evidence and human review.",
+        ],
+      },
+      {
+        heading: "What are evaluation and funded accounts?",
+        paragraphs: [
+          "An evaluation, or challenge, is the paid test a trader passes to get a funded account. A funded account is the account the firm pays profit out of. Most abuse targets funded accounts, because that is where the payouts are.",
+        ],
+      },
+      {
+        heading: "What is a payout request?",
+        paragraphs: [
+          "A payout request is a trader's request to withdraw profit from a funded account. It is the last point where a firm can stop a loss from abuse.",
+        ],
+      },
+      {
+        heading: "What is a copy trading ring?",
+        paragraphs: [
+          "A copy trading ring is a group of accounts that place the same trades at almost the same moment. It is often run by one person or a coordinated group, to pass evaluations or multiply payouts.",
+        ],
+      },
+      {
+        heading: "What is multi-accounting?",
+        paragraphs: [
+          "Multi-accounting is one person holding many accounts, often under different names, to get around account limits or to spread risk across the firm.",
+        ],
+      },
+      {
+        heading: "What is account sharing?",
+        paragraphs: [
+          "Account sharing is two or more account holders using the same device or connection, or one person trading accounts registered to others.",
+        ],
+      },
+      {
+        heading: "What is cross-account hedging?",
+        paragraphs: [
+          "Cross-account hedging, or self-hedging, is opening opposite positions on the same instrument across accounts that one person controls. One side always wins, and the trader asks for payouts only from the winning side.",
+        ],
+      },
+      {
+        heading: "What is cross-firm hedging?",
+        paragraphs: [
+          "Cross-firm hedging is the same scheme split across two or more prop firms, so each firm sees only half of the trade.",
+        ],
+      },
+      {
+        heading: "What is latency arbitrage?",
+        paragraphs: [
+          "Latency arbitrage is using delays between a platform's price feed and the real market to take trades with a known outcome.",
+        ],
+      },
+      {
+        heading: "What is a Martingale strategy?",
+        paragraphs: [
+          "A Martingale strategy increases position size after each loss to win the loss back. Many firms limit it, because one losing streak can create a very large loss.",
+        ],
+      },
+      {
+        heading: "What is impossible travel?",
+        paragraphs: [
+          "Impossible travel is logins to one account from places too far apart for one person to reach in the time between them. It is often a sign of VPN use or account sharing.",
+        ],
+      },
+      {
+        heading: "What is a device fingerprint?",
+        paragraphs: [
+          "A device fingerprint is a set of technical traits of a browser or device that recognises it across logins and registrations. Stored as a hash, it can link accounts without showing personal data.",
+        ],
+      },
+      {
+        heading: "What is identity resolution?",
+        paragraphs: [
+          "Identity resolution is linking separate registrations to the person or operator behind them, using device, payment, session and behaviour data.",
+        ],
+      },
+      {
+        heading: "What is a payout hold?",
+        paragraphs: [
+          "A payout hold pauses a payout while the firm reviews evidence or asks the trader questions. A hold is not a rejection.",
+        ],
+      },
+      {
+        heading: "What is an Evidence Kit?",
+        paragraphs: [
+          "An Evidence Kit is the QuantSentry written case file for a flagged trader, with the evidence cited to the firm's own Terms of Service.",
+        ],
+      },
+      {
+        heading: "What is a risk intelligence network?",
+        paragraphs: [
+          "A risk intelligence network is a shared system where prop firms check applicants and payout requests against de-identified risk signals from other member firms. The Sentry Risk Network is the QuantSentry one.",
+        ],
+      },
+      {
+        heading: "What is the Risk Desk?",
+        paragraphs: [
+          "The Risk Desk is the QuantSentry managed service: a named analyst investigates a firm's traders before payouts and gives the firm the evidence to decide.",
+        ],
+      },
+    ],
+    takeaway: "Most costly prop firm abuse, from copy rings to cross-account hedging, only shows up when accounts are compared. Knowing the terms is the first step to asking the right questions of your data and your vendors.",
+  },
+  {
     slug: "modern-risk-infrastructure-prop-firms",
     title: "What Modern Risk Management Looks Like for Prop Firms",
     summary:
