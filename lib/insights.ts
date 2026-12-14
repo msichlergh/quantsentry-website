@@ -171,6 +171,99 @@ export const insightArticles = [
       "Cross-account hedging hides in plain sight: every account looks clean on its own. Linking accounts by device, timing and combined profit and loss is what exposes it, and evidence built before the next payout is what stops it. Want to know what your own book is hiding? Ask for a Complimentary Risk Audit.",
   },
   {
+    slug: "what-is-a-risk-intelligence-network",
+    title: "What Is a Risk Intelligence Network for Prop Firms?",
+    summary: "A risk intelligence network lets prop firms check if a trader was flagged at another firm, without sharing customer records. How it works and what to ask.",
+    category: "Industry Insights",
+    publishedAt: "2026-12-15",
+    publishedLabel: "15 Dec 2026",
+    readTime: "4 min read",
+    authorSlug: "akash-thakrar",
+    sections: [
+      {
+        heading: "What is a risk intelligence network?",
+        paragraphs: [
+          "A risk intelligence network is a shared system where prop firms check whether an applicant, or a trader asking for a payout, matches a risk signal that another member firm reported. Members share de-identified signals, not customer records. A match tells a firm where to look. It is not a ban.",
+          "Payment fraud teams have shared risk signals with each other for years. Prop firms are now starting to do the same.",
+        ],
+      },
+      {
+        heading: "Why do prop firms need one?",
+        paragraphs: [
+          "Because the abuse that costs the most moves between firms. A trader caught running a copy ring or a hedging scheme at one firm can open accounts at the next firm with a new email. Each firm sees only its own book, so every firm meets that trader for the first time.",
+          "Inside one firm, the evidence is often strong: linked devices, mirrored trades, opposite positions. The gap is that this evidence stays inside the firm that found it.",
+        ],
+        list: [
+          "A match at application is cheaper than a match in the payout queue.",
+          "A match in the payout queue is far cheaper than a public dispute.",
+        ],
+      },
+      {
+        heading: "What does a risk intelligence network share?",
+        paragraphs: [
+          "A well-designed network shares the smallest signal that still lets another firm find a match. Typical signals:",
+        ],
+        list: [
+          "A hashed device fingerprint or payment method, so the raw value is never shown.",
+          "A pattern signature, such as the shape of a copy ring.",
+          "Whether a linked cluster is still open or was cleared on review.",
+        ],
+      },
+      {
+        heading: "What should a network never share?",
+        paragraphs: [
+          "Trader names, emails and identity documents. Trades, balances and payout amounts. Which firm reported a finding. Anything about a firm's commercial performance. If a network needs any of these to work, it is closer to data pooling than to risk intelligence.",
+        ],
+      },
+      {
+        heading: "Is a risk intelligence network a blacklist?",
+        paragraphs: [
+          "No. A blacklist tells a firm who to refuse. A risk intelligence network tells a firm where to look. Each firm reviews a match on its own book and makes its own decision. The difference matters for fairness to traders, and for competition and data protection law.",
+        ],
+      },
+      {
+        heading: "How is it different from a bad actor database?",
+        paragraphs: [
+          "Some vendors describe a shared database of known bad actors. Axcera, for example, describes a shared database of more than 10,000 bad actor records for its RiskGuard product. Centroid describes PropShield as a shared intelligence layer across member firms. Both are vendor claims, taken from their own published material as of August 2026.",
+          "The questions to ask are the same for every option: what exactly is shared, who can see it, how long it stays, and whether a match is a signal or a verdict.",
+        ],
+      },
+      {
+        heading: "What should a prop firm ask before joining?",
+        paragraphs: [
+          "Use these questions with any vendor:",
+        ],
+        list: [
+          "Is joining optional, and can we leave and take our signals with us?",
+          "Which signal types do we share, and can we choose per type?",
+          "Are names, documents, trades or payout amounts ever shared?",
+          "Can other members see which firm reported a finding?",
+          "How long does a signal stay active?",
+          "Were competition and data protection lawyers involved in the design?",
+          "Is a match a prompt for review, or an automatic block?",
+        ],
+      },
+      {
+        heading: "How does the Sentry Risk Network work?",
+        paragraphs: [
+          "The Sentry Risk Network is the QuantSentry risk intelligence network for prop firms. It works in three steps:",
+        ],
+        list: [
+          "Opt in: nothing leaves your tenant until you choose it. You opt in per signal type, and if you leave, your submitted signals leave with you.",
+          "Share de-identified signals: a confirmed finding becomes a protected device, payment or behaviour signal with no names, trades or firm identity.",
+          "Check for a match: check an applicant or a payout request against the shared signals. A match means review it, not reject it.",
+        ],
+      },
+      {
+        heading: "What protects members and traders?",
+        paragraphs: [
+          "A signal that stops matching stops being shared after 30 days. Findings carry the QuantSentry standard rather than a firm's name, so no firm accuses another firm's trader. Competition and data protection lawyers were involved from the start. The network is available on its own or as part of the QuantSentry Platform.",
+        ],
+      },
+    ],
+    takeaway: "A risk intelligence network closes the gap between firms: abuse found at one firm becomes a signal the next firm can check, without customer records changing hands. Choose one that is optional, shares the minimum and treats a match as a reason to review, not a ban.",
+  },
+  {
     slug: "why-prop-firms-need-dedicated-risk-management",
     title: "Why Prop Firms Need Dedicated Risk Management",
     summary:
