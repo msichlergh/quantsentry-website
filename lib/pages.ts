@@ -78,9 +78,9 @@ export const pages = {
     "description": "Add a named risk analyst who reviews your queue in QuantSentry and sends clear recommendations with supporting evidence."
   },
   "network": {
-    "label": "Sentry Risk Network",
+    "label": "QuantSentry Risk Network",
     "title": "Risk Intelligence Network for Prop Firms | QuantSentry",
-    "description": "The Sentry Risk Network is a risk intelligence network for prop firms. Check opt-in risk signals from other member firms without sharing customer records."
+    "description": "The QuantSentry Risk Network is a risk intelligence network for prop firms. Check opt-in risk signals from other member firms without sharing customer records."
   },
   "platform": {
     "label": "Platform",
