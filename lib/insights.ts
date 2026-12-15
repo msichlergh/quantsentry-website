@@ -244,9 +244,9 @@ export const insightArticles = [
         ],
       },
       {
-        heading: "How does the Sentry Risk Network work?",
+        heading: "How does the QuantSentry Risk Network work?",
         paragraphs: [
-          "The Sentry Risk Network is the QuantSentry risk intelligence network for prop firms. It works in three steps:",
+          "The QuantSentry Risk Network is a risk intelligence network for prop firms. It works in three steps:",
         ],
         list: [
           "Opt in: nothing leaves your tenant until you choose it. You opt in per signal type, and if you leave, your submitted signals leave with you.",
