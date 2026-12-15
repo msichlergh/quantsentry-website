@@ -413,7 +413,7 @@ export const insightArticles = [
       {
         heading: "What is a risk intelligence network?",
         paragraphs: [
-          "A risk intelligence network is a shared system where prop firms check applicants and payout requests against de-identified risk signals from other member firms. The Sentry Risk Network is the QuantSentry one.",
+          "A risk intelligence network is a shared system where prop firms check applicants and payout requests against de-identified risk signals from other member firms. The QuantSentry Risk Network is one example.",
         ],
       },
       {
