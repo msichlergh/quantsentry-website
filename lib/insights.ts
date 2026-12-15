@@ -329,7 +329,7 @@ export const insightArticles = [
       {
         heading: "Which layers does QuantSentry cover?",
         paragraphs: [
-          "QuantSentry covers layers 3 to 5: abuse detection, the Sentry Risk Network and the Risk Desk, with business intelligence on the same data. To see where your own risk process has gaps, take the free Find My Blind Spots check on quantsentry.com: six questions, about ninety seconds.",
+          "QuantSentry covers layers 3 to 5: abuse detection, the QuantSentry Risk Network and the Risk Desk, with business intelligence on the same data. To see where your own risk process has gaps, take the free Find My Blind Spots check on quantsentry.com: six questions, about ninety seconds.",
         ],
       },
     ],
