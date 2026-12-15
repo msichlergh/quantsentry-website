@@ -56,7 +56,7 @@ const capabilities: readonly Capability[] = [
   },
   {
     id: "network",
-    label: "Sentry Risk Network",
+    label: "QuantSentry Risk Network",
     description: "Share opt-in risk signals across firms without exchanging customer data.",
     href: "/network",
     imageAlt: "Firms checking shared risk signals without sharing customer data",

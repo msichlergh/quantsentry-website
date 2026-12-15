@@ -22,7 +22,7 @@ Take a trading business from **disconnected data to profitable action**: bring t
 > Network based AI risk and business intelligence for modern trading businesses.
 
 ### 1.5 Brand pillars
-1. **Connected** — one platform over data that used to live in ten places. The network is the moat (Sentry Risk Network).
+1. **Connected** — one platform over data that used to live in ten places. The network is the moat (QuantSentry Risk Network).
 2. **Evidence, not opinion** — every claim, alert, and answer comes with reviewable proof and cited sources.
 3. **Clarity over cleverness** — plain language, clear next actions. We reduce cognitive load, we don't add to it.
 4. **Vigilant** — "Sentry." Always-on monitoring. We watch so the team doesn't have to.
@@ -35,7 +35,7 @@ Precise · calm · technical · trustworthy. A sharp analyst, not a hype machine
 |---|---|---|
 | **QuantSentry** | The company / platform | One word, camelCase `QuantSentry`. Never "Quant Sentry" or "Quantsentry". |
 | **Argus AI** (or **Argus**) | The AI intelligence engine | Named after the many-eyed watchman. "Ask Argus." |
-| **Sentry Risk Network** | The opt-in cross-member risk signal network | The "network" in the positioning. |
+| **QuantSentry Risk Network** | The opt-in cross-member risk signal network | The "network" in the positioning. |
 | **Platform** · **Managed Desk** · **Network** | The three product tiers | Capitalised as product names. |
 | **Quant Technology Group / QTG** | Parent company | Use full name on first mention. |
 
@@ -243,7 +243,7 @@ The design system that makes screens feel like QuantSentry. All tokens are live 
 **Type** — Wordmark: DM Sans · UI/body: General Sans · Labels/data: IBM Plex Mono
 Headings weight 500, tracking −0.03em, sentence case. Eyebrows: mono, uppercase, +0.15em.
 
-**Name** — `QuantSentry` (one word) · `Argus AI` · `Sentry Risk Network` · `Quant Technology Group`
+**Name** — `QuantSentry` (one word) · `Argus AI` · `QuantSentry Risk Network` · `Quant Technology Group`
 
 **Voice** — Clear, concrete, evidence-led. British English. Verb-first. Cite the proof. No hype.
 

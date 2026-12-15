@@ -165,7 +165,7 @@ export function softwareApplicationNode(): JsonLdNode {
       "Evidence kits",
       "Argus AI",
       "Business intelligence dashboards",
-      "Sentry Risk Network",
+      "QuantSentry Risk Network",
     ],
     offers: {
       "@type": "AggregateOffer",
@@ -174,7 +174,7 @@ export function softwareApplicationNode(): JsonLdNode {
       offerCount: 2,
       url: absoluteUrl("/pricing"),
       offers: [
-        monthlyOffer("Network", NETWORK_PRICE, "Screening against the Sentry Risk Network, at any account volume."),
+        monthlyOffer("Network", NETWORK_PRICE, "Screening against the QuantSentry Risk Network, at any account volume."),
         monthlyOffer(
           "Platform",
           PLATFORM_BASE,

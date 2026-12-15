@@ -48,7 +48,7 @@ function body(): string {
     "",
     "Key facts:",
     `- Plans: Network (EUR ${NETWORK_PRICE} per month at any size), Platform (from EUR ${PLATFORM_BASE} per month with the first ${INCLUDED} active accounts included, priced on monthly active trading accounts), and Risk Desk (QuantSentry with a named risk analyst). Annual billing saves 20%.`,
-    "- Sentry Risk Network: opt-in sharing of risk signals between member firms, without sharing names, trades or customer records.",
+    "- QuantSentry Risk Network: opt-in sharing of risk signals between member firms, without sharing names, trades or customer records.",
     "- Argus AI: an AI analyst that answers questions on the firm's connected data and cited public sources.",
     "- Live today for prop trading firms. Coverage for brokerages, funds and payments businesses is not live yet.",
     "",

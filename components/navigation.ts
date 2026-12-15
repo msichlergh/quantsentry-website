@@ -58,7 +58,7 @@ export const solutionLinks = [
   },
   {
     href: "/network",
-    label: "Sentry Risk Network",
+    label: "QuantSentry Risk Network",
     description: "Shared cross-firm risk signals",
   },
   {
