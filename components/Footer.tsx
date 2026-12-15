@@ -12,7 +12,7 @@ const footerGroups = [
       ["Argus AI", "/argus"],
       ["Custom Intelligence", "/custom-bi"],
       ["Industry Intelligence", "/industry-intelligence"],
-      ["Sentry Risk Network", "/network"],
+      ["QuantSentry Risk Network", "/network"],
       ["Risk Desk", "/managed-desk"],
     ],
   },
