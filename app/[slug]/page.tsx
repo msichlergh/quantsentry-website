@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { SitePage } from "@/components/SitePage";
 import { pages, type PageSlug } from "@/lib/pages";
 
-import { JsonLd, breadcrumbNode, softwareApplicationNode, type Crumb } from "../_seo/jsonld";
+import { PRICING_FAQS } from "@/lib/pricing-faq";
+
+import { JsonLd, breadcrumbNode, faqPageNode, softwareApplicationNode, type Crumb } from "../_seo/jsonld";
 import { buildMetadata } from "../_seo/metadata";
 
 type PageProps = {
@@ -82,7 +84,11 @@ export default async function ContentPage({ params }: PageProps) {
       <JsonLd
         nodes={
           PRODUCT_PAGES.has(slug)
-            ? [breadcrumbNode(crumbs), softwareApplicationNode()]
+            ? [
+                breadcrumbNode(crumbs),
+                softwareApplicationNode(),
+                ...(slug === "pricing" ? [faqPageNode("/pricing", PRICING_FAQS)] : []),
+              ]
             : [breadcrumbNode(crumbs)]
         }
       />
