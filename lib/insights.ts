@@ -255,7 +255,7 @@ export const insightArticles = [
         heading: "QuantSentry Is Generally Available",
         paragraphs: [
           "Dubai, 10 February 2026. Quant Technology Group today announced the general availability of QuantSentry, a risk management platform built for proprietary trading firms of every size, from early-stage operators to global market leaders.",
-          "QuantSentry replaces manual oversight and fragmented legacy tooling with an automated risk engine that detects coordinated trading abuse, applies risk rules consistently, and protects firm capital as operations scale.",
+          "QuantSentry replaces manual oversight and fragmented legacy tooling with an automated risk engine that detects coordinated trading abuse, reviews every account the same way, and protects firm capital as operations scale.",
         ],
       },
       {
@@ -267,7 +267,7 @@ export const insightArticles = [
         quote: {
           name: "Akash Thakrar",
           role: "Head of Corporate Development, QuantSentry",
-          text: "Legacy risk tooling was never designed for the scale and complexity of modern prop firm operations. QuantSentry applies network-based analysis to enforce risk rules consistently as firms grow.",
+          text: "Legacy risk tooling was never designed for the scale and complexity of modern prop firm operations. QuantSentry applies network-based analysis to detect abuse consistently as firms grow.",
         },
       },
       {
@@ -288,7 +288,7 @@ export const insightArticles = [
           "By automating detection and evidence gathering, firms can scale with confidence while keeping strong risk governance. Every final decision stays with the firm's own team.",
         ],
         list: [
-          "Scalable risk infrastructure: a cloud platform that grows from early-stage operations to thousands of active accounts with consistent enforcement.",
+          "Scalable risk infrastructure: a cloud platform that grows from early-stage operations to thousands of active accounts with consistent detection.",
           "Abuse detection: network analysis and machine-learning models identify coordinated abuse such as copy trading, hedging schemes and multi-accounting before payouts occur.",
           "Investigations and audit readiness: alerts prioritised by risk, full trade context, a complete audit trail and PDF Evidence Kits for terms enforcement and reporting.",
           "Integration: read-only connections to major trading platforms and bridges, so firms can start without migration risk.",
