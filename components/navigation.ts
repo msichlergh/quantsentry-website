@@ -63,7 +63,7 @@ export const solutionLinks = [
   },
   {
     href: "/managed-desk",
-    label: "Managed Risk Service",
+    label: "Risk Desk",
     description: "A dedicated analyst for your desk",
   },
 ] as const;
