@@ -14,8 +14,8 @@ export const pages = {
   },
   "compare": {
     "label": "Trading Risk Comparison",
-    "title": "Prop Firm Risk Tools Compared | QuantSentry",
-    "description": "Compare common trading risk tools, from basic rule checks to coordinated abuse detection."
+    "title": "Risk Tools for Prop Firms Compared | QuantSentry",
+    "description": "Compare risk tools for prop firm risk teams: rule checks, coordinated abuse detection and a shared risk network. See which layer catches which abuse."
   },
   "custom-bi": {
     "label": "Business Intelligence",
@@ -78,9 +78,9 @@ export const pages = {
     "description": "Add a named risk analyst who reviews your queue in QuantSentry and sends clear recommendations with supporting evidence."
   },
   "network": {
-    "label": "Sentry Risk Network",
-    "title": "Sentry Risk Network for Prop Firm Fraud | QuantSentry",
-    "description": "Check opt-in risk signals from other members without sharing names, trades or customer records."
+    "label": "QuantSentry Risk Network",
+    "title": "Risk Intelligence Network for Prop Firms | QuantSentry",
+    "description": "The QuantSentry Risk Network is a risk intelligence network for prop firms. Check opt-in risk signals from other member firms without sharing customer records."
   },
   "platform": {
     "label": "Platform",
