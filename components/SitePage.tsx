@@ -9,6 +9,7 @@ import { HeroPixelBlast } from "@/components/HeroPixelBlast";
 import { HomeAlwaysOnIntelligence } from "@/components/HomeAlwaysOnIntelligence";
 import { HomeArgusMissions } from "@/components/HomeArgusMissions";
 import { HomeCapabilityShowcase } from "@/components/HomeCapabilityShowcase";
+import { HomeFaq } from "@/components/HomeFaq";
 import { HomeHowItWorks } from "@/components/HomeHowItWorks";
 import { HomeInsightsSlider } from "@/components/HomeInsightsSlider";
 import { HomeOverviewHero } from "@/components/HomeOverviewHero";
@@ -65,6 +66,7 @@ export function SitePage({ slug }: SitePageProps) {
           <HomeWaysToWork />
           <HomeArgusMissions />
           <HomeInsightsSlider articles={homeInsightArticles} />
+          <HomeFaq />
           <div
             className="page-content-html"
             dangerouslySetInnerHTML={{ __html: `${proof}${finalCta}` }}
