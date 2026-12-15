@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { LINKEDIN_URL } from "@/app/_seo/site";
+
 import { BrandLockup } from "./BrandLockup";
 
 const footerGroups = [
@@ -43,6 +45,7 @@ const footerGroups = [
       ["About", "/company"],
       ["Pricing", "/pricing"],
       ["Book a Demo", "/demo"],
+      ["LinkedIn", LINKEDIN_URL],
     ],
   },
 ] as const;
@@ -82,7 +85,13 @@ export function Footer() {
               <ul>
                 {group.links.map(([label, href]) => (
                   <li key={href + label}>
-                    <a href={href}>{label}</a>
+                    {href.startsWith("https://") ? (
+                      <a href={href} rel="me noopener" target="_blank">
+                        {label}
+                      </a>
+                    ) : (
+                      <a href={href}>{label}</a>
+                    )}
                   </li>
                 ))}
               </ul>
