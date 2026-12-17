@@ -86,6 +86,113 @@ export const insightAuthors = [
 
 export const insightArticles = [
   {
+    slug: "state-of-prop-firm-abuse-q4-2026",
+    title: "State of Prop Firm Abuse: Q4 2026 Report",
+    summary: "Of 157 traders our Risk Desk investigated before payout at two prop firms, about 4 in 10 were in breach. What we found, and how we counted.",
+    category: "Industry Insights",
+    publishedAt: "2026-12-15",
+    publishedLabel: "15 Dec 2026",
+    readTime: "4 min read",
+    authorSlug: "akash-thakrar",
+    sections: [
+      {
+        heading: "What did the Risk Desk find?",
+        paragraphs: [
+          "Between November and 11 December 2026, the QuantSentry Risk Desk investigated 157 traders before their payouts at two prop firms. 66 of them, about 4 in 10, were in breach of their firm's terms. The investigations surfaced about $167k in potential savings.",
+          "This report shares the numbers, the abuse patterns behind them and exactly how we counted. The firms are not named. Every final decision on a trader stayed with the firm.",
+        ],
+        list: [
+          "157 traders investigated before payout.",
+          "66 traders in breach of their firm's terms (~42%).",
+          "26 payouts recommended for hold pending more review.",
+          "~$167k in potential savings across both firms.",
+          "~1,200 self-hedging pairs found across 347 accounts in one review.",
+        ],
+      },
+      {
+        heading: "How did a futures prop firm compare with a CFD prop firm?",
+        paragraphs: [
+          "Breach rates differed by firm. At a futures prop firm, 46 of 87 investigated traders (~53%) were in breach. At a CFD prop firm, 20 of 70 (~29%) were in breach, and a further 23 payouts were put on hold for more review.",
+          "A higher breach rate does not mean one firm has worse traders. Each firm chose which traders to send for review, so the mix of cases differs.",
+        ],
+        list: [
+          "Futures prop firm: 87 investigations, 46 breaches, 3 payouts on hold, ~$75k in potential savings.",
+          "CFD prop firm: 70 investigations, 20 breaches, 23 payouts on hold, ~$92k in potential savings, including one self-hedging review.",
+        ],
+      },
+      {
+        heading: "Where does the ~$167k come from?",
+        paragraphs: [
+          "Three sources make up the total:",
+        ],
+        list: [
+          "~$88k from traders in breach whose payouts were pending.",
+          "~$54k from one self-hedging review at the CFD prop firm.",
+          "~$25k from payouts on hold pending more review.",
+        ],
+      },
+      {
+        heading: "Are these savings confirmed?",
+        paragraphs: [
+          "Not yet. These are potential savings: payout amounts linked to traders in breach or on hold, before the firm's final decision. We report a saving as confirmed only after the firm confirms the outcome. At the time of writing, both firms are still confirming outcomes.",
+        ],
+      },
+      {
+        heading: "Which abuse patterns showed up?",
+        paragraphs: [
+          "Most breaches came from behaviour that looks normal one account at a time and only shows up when accounts are compared.",
+        ],
+        list: [
+          "Self-hedging: one person opens opposite positions on the same instrument across their own accounts, so one side always wins a payout. One review found ~1,200 such pairs across 347 accounts.",
+          "Shared IP addresses and devices: separate account holders log in from the same connection or device.",
+          "Copy trading: several accounts place the same trades at almost the same moment.",
+          "Records that do not reconcile: trade history that does not match the account balance.",
+        ],
+      },
+      {
+        heading: "What happened to genuine traders?",
+        paragraphs: [
+          "Investigation also clears traders. At the futures prop firm, 22 traders were cleared and paid without delay over the period. At the CFD prop firm, 4 traders were cleared in the December week alone.",
+          "A clear good-to-pay result is part of the work, not a side effect. Honest traders should not wait because of the behaviour of others.",
+        ],
+      },
+      {
+        heading: "Does this match earlier findings?",
+        paragraphs: [
+          "Yes. In a separate review of one funded book over the four months to June 2026, QuantSentry confirmed 100 abuse cases. 93 of those traders sat in 29 coordination rings, and 7 sat in 6 account sharing cases. In November 2026, one trader was found hedging gold across more than 15 accounts, and over $30k in further payouts was stopped.",
+          "These come from different firms, periods and methods, so we do not add them together. The pattern is the same: the costly abuse sits between accounts, not inside one.",
+        ],
+      },
+      {
+        heading: "How did we count?",
+        paragraphs: [
+          "These are the rules behind every number in this report:",
+        ],
+        list: [
+          "Scope: two prop firms that use the QuantSentry Risk Desk, one futures and one CFD. The firms are not named.",
+          "Period: November to 11 December 2026. Futures prop firm: five weekly reports. CFD prop firm: two weekly reports and one self-hedging review.",
+          "Population: traders each firm sent to the Risk Desk for review before payout. This is not a random sample of all traders, so the breach rate is not a firm-wide rate.",
+          "Breach: the trader broke the firm's own terms, based on evidence the firm can check.",
+          "Potential savings: payout amounts tied to breach and hold outcomes, before the firm's decision. Rounded figures are marked with ~.",
+          "Decisions: every outcome is a recommendation. The firm makes the final call.",
+        ],
+      },
+      {
+        heading: "What should a prop firm do with this?",
+        paragraphs: [
+          "Four steps cover most of the gap:",
+        ],
+        list: [
+          "Review linked accounts together before a payout, not one account at a time.",
+          "Check device, connection and payment links across registrations.",
+          "Look for opposite positions across accounts held by the same person.",
+          "Clear genuine traders fast, with the evidence written down.",
+        ],
+      },
+    ],
+    takeaway: "About 4 in 10 traders the Risk Desk investigated before payout were in breach, and most of the abuse only showed up across accounts. Firms that review linked accounts before a payout keep the money in the business and pay genuine traders faster. To see where your own risk process has gaps, take the free Find My Blind Spots check on quantsentry.com: six questions, about ninety seconds.",
+  },
+  {
     slug: "cross-account-hedging-prop-firm-payout-fraud",
     title: "Cross-Account Hedging: How One Trader Farmed Payouts Across 15+ Accounts",
     summary:
