@@ -348,6 +348,101 @@ export const insightArticles = [
       "Dedicated risk management is no longer just a fraud shield. It is the intelligence layer of a prop firm. Operators who treat their risk data as a business asset will out-perform those who treat it as a cost.",
   },
   {
+    slug: "risk-tools-for-prop-firms",
+    title: "Risk Tools for Prop Firms: What Each Layer Catches",
+    summary: "Prop firm risk tools work in layers: rule checks, identity checks, abuse detection, shared networks and human review. What each one catches and misses.",
+    category: "Industry Insights",
+    publishedAt: "2026-12-15",
+    publishedLabel: "15 Dec 2026",
+    readTime: "4 min read",
+    authorSlug: "akash-thakrar",
+    sections: [
+      {
+        heading: "What are risk tools for prop firms?",
+        paragraphs: [
+          "Risk tools for prop firms are the systems a firm's risk team uses to protect payouts. They check rules, verify identities, detect coordinated abuse and support payout decisions. They are different from the risk tools traders use, such as position size calculators or drawdown limiters, which protect one trader's own account.",
+          "Most firms need several layers, because each layer looks at a different thing.",
+        ],
+      },
+      {
+        heading: "Layer 1: what do rule checks catch?",
+        paragraphs: [
+          "Rule checks test whether one account stays within its limits: daily loss, maximum drawdown, lot size, news trading or consistency rules. They usually run in the trading platform or the prop firm CRM.",
+          "They catch one account breaking one rule. They miss coordination, because every account in a copy ring or a hedging scheme can stay inside its own limits.",
+        ],
+      },
+      {
+        heading: "Layer 2: what do identity and payment checks catch?",
+        paragraphs: [
+          "KYC, identity and payment fraud tools check who the trader is and whether the payment is genuine. They catch fake or duplicate identities and stolen cards.",
+          "They miss what a verified trader does next. KYC tells you who a trader is. It does not tell you what they are doing.",
+        ],
+      },
+      {
+        heading: "Layer 3: what does abuse detection catch?",
+        paragraphs: [
+          "Dedicated abuse detection compares accounts with each other to find the people acting together behind them. It catches copy trading rings, opposite positions across linked accounts, account sharing on one device and one operator behind many registrations.",
+          "This layer catches the most expensive abuse. In the QuantSentry State of Prop Firm Abuse report for Q4 2026, about 4 in 10 traders investigated before payout were in breach, and most of the abuse only showed up across accounts.",
+          "Vendors in this layer include QuantSentry, Axcera RiskGuard, Centroid PropShield and PropForge. They differ in detection method, in whether they find whole rings or single pairs, and in the evidence they give you.",
+        ],
+      },
+      {
+        heading: "Layer 4: what does a shared risk network catch?",
+        paragraphs: [
+          "A shared risk network, or risk intelligence network, catches the repeat abuser: a trader flagged at one firm who opens accounts at another. Each member checks applicants and payout requests against de-identified signals from other firms.",
+          "It cannot catch a first offence, so it adds to abuse detection rather than replacing it.",
+        ],
+      },
+      {
+        heading: "Layer 5: why does human review still matter?",
+        paragraphs: [
+          "Detection tells you where to look. A payout decision needs evidence that a person can stand behind. Human review turns alerts into one of three outcomes: pay, hold with questions for the trader, or reject with evidence.",
+          "Firms do this with an in-house risk analyst or with a managed service such as the QuantSentry Risk Desk.",
+        ],
+      },
+      {
+        heading: "Which layer catches which abuse?",
+        paragraphs: [
+          "Match each abuse type to the layer built to see it:",
+        ],
+        list: [
+          "Daily loss or drawdown breach: rule checks.",
+          "Duplicate identity or stolen card: identity and payment checks.",
+          "Copy trading ring across several accounts: abuse detection.",
+          "Opposite positions across one person's accounts: abuse detection, then human review.",
+          "Account sharing on one device: abuse detection.",
+          "A trader already caught at another firm: shared risk network.",
+          "A disputed payout decision: human review with written evidence.",
+        ],
+      },
+      {
+        heading: "What about market surveillance systems?",
+        paragraphs: [
+          "Regulated surveillance systems, such as those from Nasdaq, Eventus and SteelEye, are built for banks and exchanges under market abuse rules. They are powerful, but they are not designed or priced for a prop firm's payout problem.",
+        ],
+      },
+      {
+        heading: "How should a prop firm choose?",
+        paragraphs: [
+          "Start from the money, not the feature list:",
+        ],
+        list: [
+          "Which abuse costs you money today?",
+          "Does each layer you buy cover a different gap?",
+          "Can every vendor show a sample case with the evidence behind it?",
+          "Are genuine traders cleared fast, not only bad ones caught?",
+        ],
+      },
+      {
+        heading: "Which layers does QuantSentry cover?",
+        paragraphs: [
+          "QuantSentry covers layers 3 to 5: abuse detection, the QuantSentry Risk Network and the Risk Desk, with business intelligence on the same data. To see where your own risk process has gaps, take the free Find My Blind Spots check on quantsentry.com: six questions, about ninety seconds.",
+        ],
+      },
+    ],
+    takeaway: "No single risk tool protects a prop firm. Rule checks and KYC stop the simple cases. Abuse detection, a shared risk network and human review stop the expensive ones that only show up across accounts and across firms.",
+  },
+  {
     slug: "quantsentry-generally-available",
     title: "QuantSentry Is Now Available",
     summary:
