@@ -35,8 +35,8 @@ export function CompanyGroupSection() {
             <Image
               alt="Quant Technology Group"
               height={100}
-              src="/images/qtg-lockup-white-dm.webp"
-              width={349}
+              src="/images/qtg-lockup-white-dm3.webp"
+              width={345}
             />
           </a>
           <span className="company-group-connector" aria-hidden="true"><ArrowDown size={22} /></span>
