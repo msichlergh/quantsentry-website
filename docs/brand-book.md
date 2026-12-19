@@ -73,7 +73,7 @@ Horizontal lockup = **mark + wordmark**, defined in `components/BrandLockup.tsx`
 - Don't reconstruct the wordmark in a different typeface.
 
 ### 2.6 Parent-company lockup
-QTG has its own white lockup: `public/images/qtg-lockup-white-dm3.webp`. Use it in "part of Quant Technology Group" contexts (footer, company page) — never merged into the QuantSentry lockup.
+QTG has its own white lockup: `public/images/qtg-lockup-white-dm4.webp`. Use it in "part of Quant Technology Group" contexts (footer, company page) — never merged into the QuantSentry lockup.
 
 ---
 
