@@ -73,8 +73,8 @@ export function Footer() {
               <Image
                 alt="Quant Technology Group"
                 height={30}
-                src="/images/qtg-lockup-white-dm.webp"
-                width={105}
+                src="/images/qtg-lockup-white-dm3.webp"
+                width={104}
               />
             </a>
           </div>
